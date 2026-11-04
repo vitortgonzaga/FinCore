@@ -11,7 +11,7 @@ O projeto começa como um monólito organizado por feature e só incorpora novas
 
 ## Estado atual
 
-**Fase 1 — Accounts (em desenvolvimento)**
+**Fase 1 — Accounts (concluída)**
 
 - criação de contas com `POST /accounts`;
 - consulta de uma conta com `GET /accounts/{id}` e listagem com `GET /accounts`;
