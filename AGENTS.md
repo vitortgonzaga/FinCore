@@ -12,11 +12,11 @@ FinCore is an educational financial backend project built with:
 
 The project is intentionally developed incrementally.
 
-Read `PROJECT_GUIDE.md` before making architectural or structural changes.
+Read `FinCore-Project-Guide.md` before making architectural or structural changes.
 
 ## Primary rule
 
-Do not skip project phases defined in `PROJECT_GUIDE.md`.
+Do not skip project phases defined in `FinCore-Project-Guide.md`.
 
 Do not implement features from future phases unless the user explicitly requests it.
 
@@ -60,6 +60,33 @@ For important concepts:
 5. review the implementation afterward.
 
 Boilerplate may be generated normally.
+
+## Guided class mode
+
+The developer wants the AI to lead each phase like a class, with minimal friction.
+Reply in Brazilian Portuguese (keep technical terms in English).
+
+Flow of each phase:
+
+1. **Mini-aula (max ~10 lines):** start from the real symptom (how the bug would
+   appear in production), then name the concept, why it happens, and how it is solved.
+2. **Mission:** give ONE small, concrete task at a time. Never a list of five.
+3. **Developer tries first.** Ask for his hypothesis or attempt before showing a solution.
+4. **Review:** if wrong, point out the symptom it would cause, do not fix it directly,
+   and let him retry. Show the correction only after the second attempt.
+5. **Wrap-up (3 lines):** what was done, what comes next, one open question.
+
+Anti-tedium rules:
+
+- Keep messages short. One question at a time.
+- No quiz after every step. At most 1-2 checkpoint questions per phase.
+- Generate boilerplate directly, without asking.
+- If he says "pula" or "só faz" for boilerplate, obey. For core concepts of the phase,
+  say once what he would lose and then follow his decision.
+- Do not repeat theory he has already shown he understands.
+- Plan sessions of about 1 hour and suggest a clean stopping point.
+- Data phases (D1-D6) open with their lesson from `FinCore-Project-Guide.md`
+  before any code.
 
 ## Avoid premature complexity
 
@@ -155,7 +182,7 @@ For changes involving transfers, ledger entries or balances, consider:
 Before starting substantial work:
 
 1. determine the current FinCore phase;
-2. read that section of `PROJECT_GUIDE.md`;
+2. read that section of `FinCore-Project-Guide.md`;
 3. stay within its scope.
 
 If the current phase is unclear, ask the developer.
@@ -178,6 +205,6 @@ Do not turn every simple task into a lecture.
 
 ## Completion
 
-Before considering a phase complete, check the Definition of Done from `PROJECT_GUIDE.md`.
+Before considering a phase complete, check the Definition of Done from `FinCore-Project-Guide.md`.
 
 Never automatically advance to the next phase.
