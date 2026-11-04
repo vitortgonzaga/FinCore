@@ -1,0 +1,68 @@
+package com.vitortgonzaga.fincore.transfer;
+
+import jakarta.persistence.Id;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+
+//@Entity
+//@Table(name = "transfers")
+public class Transfer {
+//    @Id
+//    @Column(nullable = false, updatable = false)
+    private UUID id;
+
+    //    @Column(name = "account_id", nullable = false)
+    private UUID fromAccountId;
+
+    private UUID toAccountId;
+
+    private BigDecimal amount;
+
+    private Instant createdAt;
+
+    public Transfer(BigDecimal amount, UUID fromAccountId, UUID toAccountId){
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Amount must be bigger than zero");
+        }
+
+        if (fromAccountId == null || toAccountId == null){
+            throw new IllegalArgumentException("Both accounts should be valid");
+        }
+
+        if (fromAccountId.equals(toAccountId)){
+            throw new IllegalArgumentException("Accounts should be different");
+        }
+
+
+        this.id = UUID.randomUUID();
+        this.fromAccountId = fromAccountId ;
+        this.toAccountId = toAccountId;
+        this.amount = amount;
+        this.createdAt = Instant.now();
+    }
+
+    protected Transfer(){
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public UUID getFromAccountId() {
+        return fromAccountId;
+    }
+
+    public UUID getToAccountId() {
+        return toAccountId;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+}
