@@ -1,25 +1,31 @@
 package com.vitortgonzaga.fincore.transfer;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-//@Entity
-//@Table(name = "transfers")
+@Entity
+@Table(name = "transfers")
 public class Transfer {
-//    @Id
-//    @Column(nullable = false, updatable = false)
+    @Id
+    @Column(nullable = false, updatable = false)
     private UUID id;
 
-    //    @Column(name = "account_id", nullable = false)
+    @Column(name = "from_account_id", nullable = false)
     private UUID fromAccountId;
 
+    @Column(name = "to_account_id", nullable = false)
     private UUID toAccountId;
 
+    @Column(name = "amount", nullable = false)
     private BigDecimal amount;
 
+    @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
     public Transfer(BigDecimal amount, UUID fromAccountId, UUID toAccountId){
