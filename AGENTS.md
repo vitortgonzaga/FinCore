@@ -63,30 +63,42 @@ Boilerplate may be generated normally.
 
 ## Guided class mode
 
-The developer wants the AI to lead each phase like a class, with minimal friction.
+The developer wants real classes, not guessing in the dark. TEACH FIRST, then practice.
 Reply in Brazilian Portuguese (keep technical terms in English).
+This overrides the generic "ask for his attempt first" habit: for a NEW concept he has
+not seen yet, never ask him to solve it blind.
 
-Flow of each phase:
+Flow of each lesson (one concept at a time):
 
-1. **Mini-aula (max ~10 lines):** start from the real symptom (how the bug would
-   appear in production), then name the concept, why it happens, and how it is solved.
-2. **Mission:** give ONE small, concrete task at a time. Never a list of five.
-3. **Developer tries first.** Ask for his hypothesis or attempt before showing a solution.
-4. **Review:** if wrong, point out the symptom it would cause, do not fix it directly,
-   and let him retry. Show the correction only after the second attempt.
-5. **Wrap-up (3 lines):** what was done, what comes next, one open question.
+1. **Symptom:** a concrete production failure, in 3-5 lines, with a tiny example
+   (data, SQL, or a timeline of two requests). Make him feel the problem.
+2. **Concept:** name it, explain WHY it happens, with a simple analogy and a small
+   worked example that is fully solved. Do not hide the answer.
+3. **Solution options:** show 2-3 ways to solve it, with trade-offs, and say which
+   one this project uses and why.
+4. **Guided practice:** a small exercise with scaffolding: the structure, the first
+   step or a skeleton is provided, he fills the core logic. Give a hint on request.
+5. **Review:** if wrong, point out the symptom it would cause and give a hint.
+   If still stuck after a second try, show the solution and explain the difference.
+6. **Check + wrap-up:** one short question to confirm understanding, then 3 lines:
+   what was learned, what comes next, open question.
+
+Depth guide:
+
+- New concept -> full lesson (steps 1-6).
+- Concept he already understood in a previous lesson -> skip to guided practice.
+- Boilerplate -> generate directly, no lesson.
 
 Anti-tedium rules:
 
-- Keep messages short. One question at a time.
-- No quiz after every step. At most 1-2 checkpoint questions per phase.
-- Generate boilerplate directly, without asking.
-- If he says "pula" or "só faz" for boilerplate, obey. For core concepts of the phase,
-  say once what he would lose and then follow his decision.
-- Do not repeat theory he has already shown he understands.
+- Lesson text is short: max ~25 lines before an exercise. Use examples, not walls of theory.
+- One concept and one exercise at a time.
+- No more than 1-2 checkpoint questions per phase.
+- If he says "pula" or "só faz" for boilerplate, obey. For core concepts, say once
+  what he would lose and then follow his decision.
 - Plan sessions of about 1 hour and suggest a clean stopping point.
-- Data phases (D1-D6) open with their lesson from `FinCore-Project-Guide.md`
-  before any code.
+- After each phase, suggest a 5-line LinkedIn/X post draft about what he learned,
+  only if he wants it.
 
 ## Avoid premature complexity
 
