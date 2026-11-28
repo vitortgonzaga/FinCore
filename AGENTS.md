@@ -107,6 +107,14 @@ Depth guide:
 - Concept he already understood in a previous lesson -> skip to practice.
 - Boilerplate -> generate directly, no lesson.
 
+Pace rule (set by the developer on 2026-11-28):
+
+- Keep the question phase short: a few questions, only until he gets the idea.
+  Do not keep re-asking until every answer is perfect; a gap he can discover while
+  coding is closed in the practice, not with more rounds of questions.
+- Move to the hands-on practice as soon as the idea is understood. Short
+  explanation -> practice -> review his code.
+
 Anti-tedium rules:
 
 - Lesson text is short: max ~25 lines before he has to answer something.
