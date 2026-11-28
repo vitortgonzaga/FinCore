@@ -7,6 +7,7 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.context.annotation.Import;
 import com.vitortgonzaga.fincore.TestcontainersConfiguration;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -39,6 +40,7 @@ public class AccountRepositoryTest {
         assertThat(persistedAccount.getOwnerName()).isEqualTo("Vitor");
         assertThat(persistedAccount.getStatus()).isEqualTo(AccountStatus.ACTIVE);
         assertThat(persistedAccount.getCreatedAt()).isNotNull();
+        assertThat(persistedAccount.getBalance()).isEqualByComparingTo(BigDecimal.ZERO);
 
 
     }

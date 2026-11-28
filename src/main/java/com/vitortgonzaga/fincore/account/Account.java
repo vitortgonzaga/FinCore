@@ -2,6 +2,7 @@ package com.vitortgonzaga.fincore.account;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -23,6 +24,9 @@ public class Account {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Column(name = "balance", nullable = false)
+    private BigDecimal balance;
+
     public Account(String ownerName) {
         if (ownerName == null || ownerName.isBlank()) {
             throw new IllegalArgumentException("Owner name must not be blank");
@@ -32,6 +36,7 @@ public class Account {
         this.ownerName = ownerName;
         this.createdAt = Instant.now();
         this.status = AccountStatus.ACTIVE;
+        this.balance = BigDecimal.ZERO;
     }
 
     protected Account(){
@@ -51,5 +56,9 @@ public class Account {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
     }
 }
