@@ -32,3 +32,4 @@ Para decisões grandes (ledger, broker), a versão longa está na seção 15 do 
 | [0002](0002-dtos-instead-of-exposing-entities.md) | DTOs na API, sem expor entity JPA | 1 |
 | [0003](0003-problem-details-for-errors.md) | Erros no formato Problem Details (RFC 9457) | 1 |
 | [0004](0004-springdoc-swagger-ui.md) | Swagger UI com springdoc-openapi | 1 |
+| [0005](0005-onde-mora-o-saldo.md) | Saldo em coluna `balance` na `Account` | 2 |
