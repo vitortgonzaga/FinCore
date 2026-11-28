@@ -33,6 +33,10 @@ public class Transfer {
             throw new IllegalArgumentException("Amount must be bigger than zero");
         }
 
+        if (amount.stripTrailingZeros().scale() > 2) {
+            throw new IllegalArgumentException("Amount must have at most 2 decimal places");
+        }
+
         if (fromAccountId == null || toAccountId == null){
             throw new IllegalArgumentException("Both accounts should be valid");
         }
@@ -42,10 +46,12 @@ public class Transfer {
         }
 
 
+
+
         this.id = UUID.randomUUID();
         this.fromAccountId = fromAccountId ;
         this.toAccountId = toAccountId;
-        this.amount = amount;
+        this.amount = amount.setScale(2);
         this.createdAt = Instant.now();
     }
 

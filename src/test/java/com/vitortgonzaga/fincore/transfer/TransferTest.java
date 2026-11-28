@@ -73,4 +73,33 @@ public class TransferTest {
         assertThatThrownBy(() -> new Transfer(new BigDecimal("10"), UUID.randomUUID(), null))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void shouldRejectAmountWithMoreThanTwoDecimalPlaces() {
+        assertThatThrownBy(() -> new Transfer(new BigDecimal("0.001"), UUID.randomUUID(), UUID.randomUUID()))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Amount must have at most 2 decimal places");
+    }
+
+    @Test
+    void shouldNormalizeAmountToTwoDecimalPlaces() {
+        Transfer transfer = new Transfer(new BigDecimal("10.5"), UUID.randomUUID(), UUID.randomUUID());
+
+        // isEqualTo (equals) de proposito: queremos provar a ESCALA, nao so o valor
+        assertThat(transfer.getAmount()).isEqualTo(new BigDecimal("10.50"));
+    }
+
+    @Test
+    void shouldAcceptTrailingZerosBeyondTwoDecimalPlaces() {
+        Transfer transfer = new Transfer(new BigDecimal("10.500"), UUID.randomUUID(), UUID.randomUUID());
+
+        assertThat(transfer.getAmount()).isEqualTo(new BigDecimal("10.50"));
+    }
+
+    @Test
+    void shouldNormalizeAmountWithOneDecimalPlace() {
+        Transfer transfer = new Transfer(new BigDecimal("10.0"), UUID.randomUUID(), UUID.randomUUID());
+
+        assertThat(transfer.getAmount()).isEqualTo(new BigDecimal("10.00"));
+    }
 }

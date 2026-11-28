@@ -33,3 +33,4 @@ Para decisões grandes (ledger, broker), a versão longa está na seção 15 do 
 | [0003](0003-problem-details-for-errors.md) | Erros no formato Problem Details (RFC 9457) | 1 |
 | [0004](0004-springdoc-swagger-ui.md) | Swagger UI com springdoc-openapi | 1 |
 | [0005](0005-onde-mora-o-saldo.md) | Saldo em coluna `balance` na `Account` | 2 |
+| [0006](0006-casas-decimais-do-amount.md) | `amount` com no máximo 2 casas decimais (rejeitar, não arredondar) | 2 |
