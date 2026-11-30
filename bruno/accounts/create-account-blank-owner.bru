@@ -1,0 +1,25 @@
+meta {
+  name: Create account - blank owner (422)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/accounts
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "ownerName": ""
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Esperado: 422 Problem Details com a lista "errors" apontando o campo ownerName (valor inválido, ADR 0007).
+}

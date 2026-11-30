@@ -1,0 +1,19 @@
+meta {
+  name: Get account - invalid id (400)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/accounts/nao-e-um-uuid
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Esperado: 400 Problem Details, type /errors/invalid-parameter.
+}

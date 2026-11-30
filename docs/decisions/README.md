@@ -34,3 +34,4 @@ Para decisões grandes (ledger, broker), a versão longa está na seção 15 do 
 | [0004](0004-springdoc-swagger-ui.md) | Swagger UI com springdoc-openapi | 1 |
 | [0005](0005-onde-mora-o-saldo.md) | Saldo em coluna `balance` na `Account` | 2 |
 | [0006](0006-casas-decimais-do-amount.md) | `amount` com no máximo 2 casas decimais (rejeitar, não arredondar) | 2 |
+| [0007](0007-erros-de-negocio.md) | Erros de negócio como exceções de domínio, com mapa de status | 2 |
