@@ -31,21 +31,21 @@ public class TransferTest {
     @Test
     void shouldRejectZeroAmount() {
         assertThatThrownBy(() -> new Transfer(BigDecimal.ZERO, UUID.randomUUID(), UUID.randomUUID()))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidTransferException.class)
                 .hasMessage("Amount must be bigger than zero");
     }
 
     @Test
     void shouldRejectNegativeAmount() {
         assertThatThrownBy(() -> new Transfer(new BigDecimal("-50"), UUID.randomUUID(), UUID.randomUUID()))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidTransferException.class)
                 .hasMessage("Amount must be bigger than zero");
     }
 
     @Test
     void shouldRejectNullAmount() {
         assertThatThrownBy(() -> new Transfer(null, UUID.randomUUID(), UUID.randomUUID()))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidTransferException.class)
                 .hasMessage("Amount must be bigger than zero");
     }
 
@@ -56,7 +56,7 @@ public class TransferTest {
         UUID sameValueDifferentObject = UUID.fromString(accountId.toString());
 
         assertThatThrownBy(() -> new Transfer(new BigDecimal("10"), accountId, sameValueDifferentObject))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidTransferException.class)
                 .hasMessage("Accounts should be different");
     }
 
@@ -65,19 +65,19 @@ public class TransferTest {
     @Test
     void shouldRejectNullFromAccount() {
         assertThatThrownBy(() -> new Transfer(new BigDecimal("10"), null, UUID.randomUUID()))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(InvalidTransferException.class);
     }
 
     @Test
     void shouldRejectNullToAccount() {
         assertThatThrownBy(() -> new Transfer(new BigDecimal("10"), UUID.randomUUID(), null))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(InvalidTransferException.class);
     }
 
     @Test
     void shouldRejectAmountWithMoreThanTwoDecimalPlaces() {
         assertThatThrownBy(() -> new Transfer(new BigDecimal("0.001"), UUID.randomUUID(), UUID.randomUUID()))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(InvalidTransferException.class)
                 .hasMessage("Amount must have at most 2 decimal places");
     }
 

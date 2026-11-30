@@ -28,7 +28,7 @@ public class AccountExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidException(MethodArgumentNotValidException ex){
-        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Request has invalid fields");
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, "Request has invalid fields");
         problemDetail.setTitle("Invalid request");
         problemDetail.setType(URI.create("/errors/validation"));
 

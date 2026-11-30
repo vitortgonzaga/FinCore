@@ -49,6 +49,5 @@ public class AccountController {
                         account.getCreatedAt()
                 ))
                 .toList();
-
     }
 }

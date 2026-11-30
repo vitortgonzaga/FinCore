@@ -60,7 +60,7 @@ public class AccountControllerTest {
                 """;
 
         mockMvc.perform(post("/accounts").contentType(MediaType.APPLICATION_JSON).content(requestBody))
-                .andExpect(status().isBadRequest())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.title").value("Invalid request"))
                 .andExpect(jsonPath("$.type").value("/errors/validation"))
                 .andExpect(jsonPath("$.detail").value("Request has invalid fields"))
@@ -96,7 +96,7 @@ public class AccountControllerTest {
                 """.formatted(ownerName);
 
         mockMvc.perform(post("/accounts").contentType(MediaType.APPLICATION_JSON).content(requestBody))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isUnprocessableContent());
     }
 
     @Test

@@ -30,23 +30,20 @@ public class Transfer {
 
     public Transfer(BigDecimal amount, UUID fromAccountId, UUID toAccountId){
         if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Amount must be bigger than zero");
+            throw new InvalidTransferException("Amount must be bigger than zero");
         }
 
         if (amount.stripTrailingZeros().scale() > 2) {
-            throw new IllegalArgumentException("Amount must have at most 2 decimal places");
+            throw new InvalidTransferException("Amount must have at most 2 decimal places");
         }
 
         if (fromAccountId == null || toAccountId == null){
-            throw new IllegalArgumentException("Both accounts should be valid");
+            throw new InvalidTransferException("Both accounts should be valid");
         }
 
         if (fromAccountId.equals(toAccountId)){
-            throw new IllegalArgumentException("Accounts should be different");
+            throw new InvalidTransferException("Accounts should be different");
         }
-
-
-
 
         this.id = UUID.randomUUID();
         this.fromAccountId = fromAccountId ;
